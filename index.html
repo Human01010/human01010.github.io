@@ -110,8 +110,6 @@
     .main { background: var(--white); }
     .section { padding-block: 3.15rem; }
     .section + .section { border-top: 1px solid var(--rule); }
-    .overview { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5.75rem); }
-    .about p { margin-top: 1rem; }
     .news ul { margin-top: .9rem; }
     .news li { padding-block: .65rem; display: grid; grid-template-columns: 5.3rem minmax(0, 1fr); gap: .8rem; }
     .news li + li { border-top: 1px solid var(--rule); }
@@ -154,13 +152,14 @@
     .entry:last-child { border-bottom: 0; }
     .entry p + p { margin-top: .15rem; }
     .entry strong { color: var(--ink); }
+    .awards .meta { margin-top: .4rem; }
+    .awards ul { margin-top: .5rem; }
     .footer { border-top: 1px solid var(--rule); }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding-block: 1.35rem; color: var(--muted); font-size: .9rem; }
 
     @media (max-width: 55rem) {
       .wrap { width: calc(100% - 3rem); }
       .hero-inner { gap: 2.4rem; min-height: auto; }
-      .overview { gap: 2rem; }
     }
     @media (max-width: 43rem) {
       html { scroll-padding-top: 6.25rem; }
@@ -173,7 +172,7 @@
       .actions { margin-top: 1.15rem; }
       .portrait { width: min(55vw, 13.3rem); }
       .section { padding-block: 2.15rem; }
-      .overview, .background-grid { grid-template-columns: 1fr; }
+      .background-grid { grid-template-columns: 1fr; }
       .news li { gap: .6rem; }
       .paper { grid-template-columns: 1fr; gap: .7rem; padding: 1rem; }
       .venue { display: flex; flex-wrap: wrap; column-gap: .55rem; }
@@ -193,27 +192,27 @@
   </style>
 </head>
 <body id="top">
-  <a class="skip" href="#about">Skip to content</a>
+  <a class="skip" href="#main-content">Skip to content</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="wordmark" href="#top">Tianchen Yu</a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="#about">About</a>
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
         <a href="#research">Research</a>
         <a href="#background">Background</a>
+        <a href="#awards">Awards</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="name">
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="about" aria-labelledby="name">
       <div class="wrap hero-inner">
         <div>
           <h1 id="name">Tianchen Yu</h1>
           <p class="affiliation">Master’s student · <a href="https://www.keio.ac.jp/en/">Keio University</a></p>
-          <p class="intro">I work on <strong>robotics, vision-language-action models, and computer vision</strong>. </p>
+          <p class="intro">I’m a member of Kondo Lab in the Graduate School of Science and Technology. I work on <strong>robotics, vision-language-action (VLA) models, and computer vision</strong>.</p>
           <div class="actions" aria-label="Contact and profiles">
             <a class="action primary" href="mailto:tianchenyu166@outlook.com">Email</a>
             <a class="action" href="https://github.com/Human01010">GitHub</a>
@@ -228,22 +227,15 @@
 
     <div class="main">
       <div class="wrap">
-        <div class="section overview">
-          <section class="about" id="about" aria-labelledby="about-heading">
-            <h2 id="about-heading">About</h2>
-            <p>I am a master’s student in the Graduate School of Science and Technology at Keio University. At Kondo Lab, I am studying Robotics, VLA and Computer Vision.</p>
-          </section>
-
-          <section class="news" id="news" aria-labelledby="news-heading">
-            <h2 id="news-heading">News</h2>
-            <ul>
-              <li><time class="date" datetime="2026">2026</time><span><a href="#ord-emma">ORD-EMMA</a> was accepted at IEEE ROBIO 2026.</span></li>
-              <li><time class="date" datetime="2026-09">Sep 2026</time><span>Started my master’s at Keio University and joined Kondo Lab.</span></li>
-              <li><time class="date" datetime="2026">2026</time><span>Our patent is granted.(CN119478581B)</span></li>
-              <li><time class="date" datetime="2025-08">Aug 2025</time><span>Our paper on semi-supervised learning for SAR target recognition appeared at <a href="#sar-atr">IEEE IGARSS 2025</a>.</span></li>
-            </ul>
-          </section>
-        </div>
+        <section class="section news" id="news" aria-labelledby="news-heading">
+          <h2 id="news-heading">News</h2>
+          <ul>
+            <li><time class="date" datetime="2026">2026</time><span><a href="#ord-emma">ORD-EMMA</a> was accepted at IEEE ROBIO 2026.</span></li>
+            <li><time class="date" datetime="2026-09">Sep 2026</time><span>Started my master’s at Keio University and joined Kondo Lab.</span></li>
+            <li><time class="date" datetime="2025-10-24">Oct 2025</time><span>Our patent on small-scale object detection was granted (<a href="https://patents.google.com/patent/CN119478581B/en">CN119478581B</a>).</span></li>
+            <li><time class="date" datetime="2025-08">Aug 2025</time><span>Our paper on semi-supervised learning for SAR target recognition appeared at <a href="#sar-atr">IEEE IGARSS 2025</a>.</span></li>
+          </ul>
+        </section>
 
         <section class="section publications" id="publications" aria-labelledby="publications-heading">
           <h2 id="publications-heading">Selected Publications</h2>
@@ -283,7 +275,8 @@
           <article class="project">
             <p class="meta">Kondo Lab · Keio University</p>
             <h3>Robotic grasping of small parts</h3>
-            <p>I am investigating how a robotic arm can locate and pick up small parts such as screws and nuts.
+            <p>I am investigating how a robotic arm can locate and pick up small parts such as screws and nuts.</p>
+          </article>
         </section>
 
         <section class="section background" id="background" aria-labelledby="background-heading">
@@ -300,7 +293,6 @@
                 <p><strong>Suzhou University of Science and Technology</strong></p>
                 <p>Bachelor of Engineering</p>
                 <p class="meta">Sep 2022 – Jun 2026</p>
-                <p>Outstanding Student Awards and Outstanding Thesis Award.</p>
               </div>
             </section>
             <section aria-labelledby="experience-heading">
@@ -322,6 +314,15 @@
               </div>
             </section>
           </div>
+        </section>
+
+        <section class="section awards" id="awards" aria-labelledby="awards-heading">
+          <h2 id="awards-heading">Honors &amp; Awards</h2>
+          <p class="meta">Suzhou University of Science and Technology</p>
+          <ul>
+            <li class="entry"><strong>Outstanding Thesis Award</strong></li>
+            <li class="entry"><strong>Outstanding Student Awards</strong></li>
+          </ul>
         </section>
       </div>
     </div>
