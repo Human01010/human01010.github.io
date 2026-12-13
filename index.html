@@ -27,7 +27,7 @@
     body { margin: 0; background: var(--paper); color: var(--text); font: 1rem/1.65 var(--sans); }
     a { color: var(--blue-dark); text-underline-offset: .2em; }
     a:hover { color: var(--blue); }
-    a:focus-visible, summary:focus-visible { outline: .15rem solid var(--blue); outline-offset: .22rem; border-radius: .15rem; }
+    a:focus-visible, summary:focus-visible, .news-feed:focus-visible { outline: .15rem solid var(--blue); outline-offset: .22rem; border-radius: .15rem; }
     a, h1, h2, h3, p, span { overflow-wrap: anywhere; }
     h1, h2, h3, p, figure { margin: 0; }
     h1, h2 { color: var(--ink); font-family: var(--serif); font-weight: 600; letter-spacing: -.035em; }
@@ -112,7 +112,14 @@
     .section + .section { border-top: 1px solid var(--rule); }
     .overview { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5.75rem); }
     .about p, .beyond-research p { margin-top: 1rem; max-width: 42rem; }
-    .news ul { margin-top: .9rem; }
+    .news-feed {
+      margin-top: .9rem;
+      max-block-size: var(--news-feed-height, none);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-gutter: stable;
+      padding-inline-end: .35rem;
+    }
     .news li { padding-block: .65rem; display: grid; grid-template-columns: 5.3rem minmax(0, 1fr); gap: .8rem; }
     .news li + li { border-top: 1px solid var(--rule); }
     .date, .meta { color: var(--muted); font-size: .875rem; font-weight: 620; }
@@ -242,17 +249,19 @@
           <section class="about" id="about" aria-labelledby="about-heading">
             <h2 id="about-heading">About</h2>
             <p>I am a master’s student in the Graduate School of Science and Technology at Keio University. I work in Kondo Lab under the supervision of Professor Masaaki Kondo. I’m interested in how robots identify task-relevant objects and act reliably as the scene changes.</p>
-            <p>I earned my B.Eng. from Suzhou University of Science and Technology, where Chen Wang supervised my research on semi-supervised learning and computer vision.</p>
+            <p>I earned my B.Eng. from Suzhou University of Science and Technology, where Dr. Chen Wang supervised my research on semi-supervised learning and computer vision.</p>
           </section>
 
           <section class="news" id="news" aria-labelledby="news-heading">
             <h2 id="news-heading">News</h2>
-            <ul>
-              <li><time class="date" datetime="2026">2026</time><span><a href="#ord-emma">ORD-EMMA</a> was accepted at IEEE ROBIO 2026.</span></li>
-              <li><time class="date" datetime="2026-09">Sep 2026</time><span>Started my master’s at Keio University and joined Kondo Lab.</span></li>
-              <li><time class="date" datetime="2025-10-24">Oct 2025</time><span>Our patent on small-scale object detection was granted (<a href="https://patents.google.com/patent/CN119478581B/en">CN119478581B</a>).</span></li>
-              <li><time class="date" datetime="2025-08">Aug 2025</time><span>Our paper on semi-supervised learning for SAR target recognition appeared at <a href="#sar-atr">IEEE IGARSS 2025</a>.</span></li>
-            </ul>
+            <div class="news-feed" role="region" aria-label="News updates" tabindex="0">
+              <ul>
+                <li><time class="date" datetime="2026-10">Oct 2026</time><span><a href="#ord-emma">ORD-EMMA</a> was accepted at IEEE ROBIO 2026.</span></li>
+                <li><time class="date" datetime="2026-09">Sep 2026</time><span>Started my master’s at Keio University and joined Kondo Lab.</span></li>
+                <li><time class="date" datetime="2025-10-24">Oct 2025</time><span>Our patent on small-scale object detection was granted (<a href="https://patents.google.com/patent/CN119478581B/en">CN119478581B</a>).</span></li>
+                <li><time class="date" datetime="2025-08">Aug 2025</time><span>Our paper on semi-supervised learning for SAR target recognition appeared at <a href="#sar-atr">IEEE IGARSS 2025</a>.</span></li>
+              </ul>
+            </div>
           </section>
         </div>
 
@@ -329,7 +338,7 @@
               <div class="entry">
                 <p><strong>Suzhou University of Science and Technology</strong></p>
                 <p class="meta">Undergraduate Research · 2024–2026</p>
-                <p>Semi-supervised learning and computer vision under the supervision of Chen Wang.</p>
+                <p>Semi-supervised learning and computer vision under the supervision of Dr. Chen Wang.</p>
               </div>
             </section>
           </div>
@@ -384,5 +393,22 @@
       <a href="#top">Back to top</a>
     </div>
   </footer>
+  <script>
+    const newsFeed = document.querySelector(".news-feed");
+    const newsList = newsFeed.querySelector("ul");
+    const visibleNewsCount = 3;
+
+    if (newsList.children.length > visibleNewsCount) {
+      const lastVisibleItem = newsList.children[visibleNewsCount - 1];
+
+      function fitNewsFeed() {
+        const height = lastVisibleItem.getBoundingClientRect().bottom - newsList.getBoundingClientRect().top;
+        newsFeed.style.setProperty("--news-feed-height", `${height}px`);
+      }
+
+      fitNewsFeed();
+      new ResizeObserver(fitNewsFeed).observe(newsList);
+    }
+  </script>
 </body>
 </html>
