@@ -110,6 +110,8 @@
     .main { background: var(--white); }
     .section { padding-block: 3.15rem; }
     .section + .section { border-top: 1px solid var(--rule); }
+    .overview { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5.75rem); }
+    .about p, .beyond-research p { margin-top: 1rem; max-width: 42rem; }
     .news ul { margin-top: .9rem; }
     .news li { padding-block: .65rem; display: grid; grid-template-columns: 5.3rem minmax(0, 1fr); gap: .8rem; }
     .news li + li { border-top: 1px solid var(--rule); }
@@ -160,9 +162,10 @@
     @media (max-width: 55rem) {
       .wrap { width: calc(100% - 3rem); }
       .hero-inner { gap: 2.4rem; min-height: auto; }
+      .overview { gap: 2rem; }
     }
     @media (max-width: 43rem) {
-      html { scroll-padding-top: 6.25rem; }
+      html { scroll-padding-top: 7.25rem; }
       .wrap { width: calc(100% - 2.25rem); }
       .topbar-inner { align-items: flex-start; flex-direction: column; gap: .25rem; padding-block: .65rem .35rem; }
       .nav { gap: .1rem .9rem; }
@@ -172,13 +175,13 @@
       .actions { margin-top: 1.15rem; }
       .portrait { width: min(55vw, 13.3rem); }
       .section { padding-block: 2.15rem; }
-      .background-grid { grid-template-columns: 1fr; }
+      .overview, .background-grid { grid-template-columns: 1fr; }
       .news li { gap: .6rem; }
       .paper { grid-template-columns: 1fr; gap: .7rem; padding: 1rem; }
       .venue { display: flex; flex-wrap: wrap; column-gap: .55rem; }
     }
     @media (max-width: 21rem) {
-      html { scroll-padding-top: 8rem; }
+      html { scroll-padding-top: 9rem; }
     }
     @media print {
       .topbar, .skip, .actions, .footer { display: none; }
@@ -197,22 +200,24 @@
     <div class="wrap topbar-inner">
       <a class="wordmark" href="#top">Tianchen Yu</a>
       <nav class="nav" aria-label="Main navigation">
+        <a href="#about">About</a>
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
         <a href="#research">Research</a>
         <a href="#background">Background</a>
         <a href="#awards">Awards</a>
+        <a href="#beyond-research">Beyond Research</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1">
-    <section class="hero" id="about" aria-labelledby="name">
+    <section class="hero" aria-labelledby="name">
       <div class="wrap hero-inner">
         <div>
           <h1 id="name">Tianchen Yu</h1>
           <p class="affiliation">Master’s student · <a href="https://www.keio.ac.jp/en/">Keio University</a></p>
-          <p class="intro">I’m a member of Kondo Lab in the Graduate School of Science and Technology. I work on <strong>robotics, vision-language-action (VLA) models, and computer vision</strong>.</p>
+          <p class="intro">I work on <strong>robotics, vision-language-action (VLA) models, and computer vision</strong>.</p>
           <div class="actions" aria-label="Contact and profiles">
             <a class="action primary" href="mailto:tianchenyu166@outlook.com">Email</a>
             <a class="action" href="https://github.com/Human01010">GitHub</a>
@@ -227,15 +232,22 @@
 
     <div class="main">
       <div class="wrap">
-        <section class="section news" id="news" aria-labelledby="news-heading">
-          <h2 id="news-heading">News</h2>
-          <ul>
-            <li><time class="date" datetime="2026">2026</time><span><a href="#ord-emma">ORD-EMMA</a> was accepted at IEEE ROBIO 2026.</span></li>
-            <li><time class="date" datetime="2026-09">Sep 2026</time><span>Started my master’s at Keio University and joined Kondo Lab.</span></li>
-            <li><time class="date" datetime="2025-10-24">Oct 2025</time><span>Our patent on small-scale object detection was granted (<a href="https://patents.google.com/patent/CN119478581B/en">CN119478581B</a>).</span></li>
-            <li><time class="date" datetime="2025-08">Aug 2025</time><span>Our paper on semi-supervised learning for SAR target recognition appeared at <a href="#sar-atr">IEEE IGARSS 2025</a>.</span></li>
-          </ul>
-        </section>
+        <div class="section overview">
+          <section class="about" id="about" aria-labelledby="about-heading">
+            <h2 id="about-heading">About</h2>
+            <p>I am a master’s student in the Graduate School of Science and Technology at Keio University and a member of Kondo Lab. I’m interested in how robots identify task-relevant objects and act reliably as the scene changes.</p>
+          </section>
+
+          <section class="news" id="news" aria-labelledby="news-heading">
+            <h2 id="news-heading">News</h2>
+            <ul>
+              <li><time class="date" datetime="2026">2026</time><span><a href="#ord-emma">ORD-EMMA</a> was accepted at IEEE ROBIO 2026.</span></li>
+              <li><time class="date" datetime="2026-09">Sep 2026</time><span>Started my master’s at Keio University and joined Kondo Lab.</span></li>
+              <li><time class="date" datetime="2025-10-24">Oct 2025</time><span>Our patent on small-scale object detection was granted (<a href="https://patents.google.com/patent/CN119478581B/en">CN119478581B</a>).</span></li>
+              <li><time class="date" datetime="2025-08">Aug 2025</time><span>Our paper on semi-supervised learning for SAR target recognition appeared at <a href="#sar-atr">IEEE IGARSS 2025</a>.</span></li>
+            </ul>
+          </section>
+        </div>
 
         <section class="section publications" id="publications" aria-labelledby="publications-heading">
           <h2 id="publications-heading">Selected Publications</h2>
@@ -323,6 +335,11 @@
             <li class="entry"><strong>Outstanding Thesis Award</strong></li>
             <li class="entry"><strong>Outstanding Student Awards</strong></li>
           </ul>
+        </section>
+
+        <section class="section beyond-research" id="beyond-research" aria-labelledby="beyond-research-heading">
+          <h2 id="beyond-research-heading">Beyond Research</h2>
+          <p>Outside the lab, I enjoy playing badminton and learning Japanese.</p>
         </section>
       </div>
     </div>
