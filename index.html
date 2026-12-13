@@ -154,8 +154,12 @@
     .entry:last-child { border-bottom: 0; }
     .entry p + p { margin-top: .15rem; }
     .entry strong { color: var(--ink); }
-    .awards .meta { margin-top: .4rem; }
-    .awards ul { margin-top: .5rem; }
+    .award-institution { margin-top: .5rem; color: var(--muted); }
+    .award-institution strong { color: var(--blue-dark); }
+    .awards ul { margin-top: .65rem; }
+    .awards .entry { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1.25rem; }
+    .awards .entry .meta { margin-top: .2rem; }
+    .awards .date { white-space: normal; }
     .footer { border-top: 1px solid var(--rule); }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding-block: 1.35rem; color: var(--muted); font-size: .9rem; }
 
@@ -331,10 +335,30 @@
 
         <section class="section awards" id="awards" aria-labelledby="awards-heading">
           <h2 id="awards-heading">Honors &amp; Awards</h2>
-          <p class="meta">Suzhou University of Science and Technology</p>
+          <p class="award-institution">Awarded by <strong>Suzhou University of Science and Technology</strong></p>
           <ul>
-            <li class="entry"><strong>Outstanding Thesis Award</strong></li>
-            <li class="entry"><strong>Outstanding Student Awards</strong></li>
+            <li class="entry"><strong>Outstanding Undergraduate Thesis Award</strong></li>
+            <li class="entry">
+              <div>
+                <strong>First-Class Scholarship</strong>
+                <p class="meta">Ranked 3rd out of 76 in both years</p>
+              </div>
+              <span class="date"><time datetime="2025-11">Nov 2025</time> and <time datetime="2024-11">Nov 2024</time></span>
+            </li>
+            <li class="entry">
+              <div>
+                <strong>Merit Student Award</strong>
+                <p class="meta">Ranked 2nd out of 76 in both years</p>
+              </div>
+              <span class="date"><time datetime="2025-11">Nov 2025</time> and <time datetime="2024-11">Nov 2024</time></span>
+            </li>
+            <li class="entry">
+              <div>
+                <strong>Second-Class Scholarship</strong>
+                <p class="meta">Ranked 10th out of 76</p>
+              </div>
+              <time class="date" datetime="2023-11">Nov 2023</time>
+            </li>
           </ul>
         </section>
 
