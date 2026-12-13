@@ -154,10 +154,9 @@
     .entry:last-child { border-bottom: 0; }
     .entry p + p { margin-top: .15rem; }
     .entry strong { color: var(--ink); }
-    .award-institution { margin-top: .5rem; color: var(--muted); }
-    .award-institution strong { color: var(--blue-dark); }
     .awards ul { margin-top: .65rem; }
-    .awards .entry { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1.25rem; }
+    .awards .entry { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; align-items: baseline; gap: .25rem 1rem; }
+    .award-org { color: var(--blue-dark); font-size: .875rem; font-weight: 650; overflow-wrap: anywhere; text-underline-offset: .2em; }
     .awards .entry .meta { margin-top: .2rem; }
     .awards .date { white-space: normal; }
     .footer { border-top: 1px solid var(--rule); }
@@ -180,6 +179,8 @@
       .portrait { width: min(55vw, 13.3rem); }
       .section { padding-block: 2.15rem; }
       .overview, .background-grid { grid-template-columns: 1fr; }
+      .awards .entry { grid-template-columns: 3.5rem minmax(0, 1fr); }
+      .awards .entry > .date { grid-column: 2; }
       .news li { gap: .6rem; }
       .paper { grid-template-columns: 1fr; gap: .7rem; padding: 1rem; }
       .venue { display: flex; flex-wrap: wrap; column-gap: .55rem; }
@@ -335,10 +336,13 @@
 
         <section class="section awards" id="awards" aria-labelledby="awards-heading">
           <h2 id="awards-heading">Honors &amp; Awards</h2>
-          <p class="award-institution">Awarded by <strong>Suzhou University of Science and Technology</strong></p>
           <ul>
-            <li class="entry"><strong>Outstanding Undergraduate Thesis Award</strong></li>
             <li class="entry">
+              <abbr class="award-org" title="Suzhou University of Science and Technology">USTS</abbr>
+              <div><strong>Outstanding Undergraduate Thesis Award</strong></div>
+            </li>
+            <li class="entry">
+              <abbr class="award-org" title="Suzhou University of Science and Technology">USTS</abbr>
               <div>
                 <strong>First-Class Scholarship</strong>
                 <p class="meta">Ranked 3rd out of 76 in both years</p>
@@ -346,6 +350,7 @@
               <span class="date"><time datetime="2025-11">Nov 2025</time> and <time datetime="2024-11">Nov 2024</time></span>
             </li>
             <li class="entry">
+              <abbr class="award-org" title="Suzhou University of Science and Technology">USTS</abbr>
               <div>
                 <strong>Merit Student Award</strong>
                 <p class="meta">Ranked 2nd out of 76 in both years</p>
@@ -353,6 +358,7 @@
               <span class="date"><time datetime="2025-11">Nov 2025</time> and <time datetime="2024-11">Nov 2024</time></span>
             </li>
             <li class="entry">
+              <abbr class="award-org" title="Suzhou University of Science and Technology">USTS</abbr>
               <div>
                 <strong>Second-Class Scholarship</strong>
                 <p class="meta">Ranked 10th out of 76</p>
